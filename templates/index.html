@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaintainX - College Facility Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen view-active">
+        <div class="login-split">
+            <div class="login-visual">
+                <div class="brand-showcase">
+                    <i data-lucide="building-2" class="huge-icon"></i>
+                    <h2>MaintainX</h2>
+                    <p>Enterprise Facility & Infrastructure Management</p>
+                </div>
+            </div>
+            <div class="login-form-area">
+                <div class="login-card">
+                    <div class="mobile-logo" style="display: none;">
+                        <i data-lucide="building-2"></i> MaintainX
+                    </div>
+
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="tab-login">Login</button>
+                        <button class="auth-tab" id="tab-register">Register</button>
+                    </div>
+
+                    <!-- LOGIN FORM -->
+                    <div id="auth-form-login">
+                        <h3>Welcome Back</h3>
+                        <p class="subtitle">Please enter your credentials to access the portal.</p>
+                        <form id="login-form">
+                            <div class="input-group">
+                                <label>Username</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="user"></i>
+                                    <input type="text" id="username" placeholder="e.g. advisor, hod, class_staff"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Password</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="password" placeholder="••••••••" required>
+                                </div>
+                            </div>
+                            <div class="form-options">
+                                <a href="/reset-password" id="link-forgot-password">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn-primary" id="login-btn">
+                                Sign In <i data-lucide="arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- REGISTER FORM -->
+                    <div id="auth-form-register" style="display: none;">
+                        <h3>Create Account</h3>
+                        <p class="subtitle">Register to request access. Requires approval.</p>
+                        <form id="register-form">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="user"></i>
+                                    <input type="text" id="reg-name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Email</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" id="reg-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Username</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="at-sign"></i>
+                                    <input type="text" id="reg-username" placeholder="johndoe" required>
+                                </div>
+                            </div>
+                            <div class="form-grid-2" style="margin-bottom: 0;">
+                                <div class="input-group">
+                                    <label>Role</label>
+                                    <select id="reg-role" required>
+                                        <option value="class_staff" selected>Class Staff</option>
+                                        <option value="advisor">Advisor</option>
+                                        <option value="technician">Technician</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Department</label>
+                                    <select id="reg-department">
+                                        <option value="">None</option>
+                                        <option value="A-Block">A-Block</option>
+                                        <option value="B-Block">B-Block</option>
+                                        <option value="C-Block">C-Block</option>
+                                        <option value="D-Block">D-Block</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Password</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary mt-3" id="register-btn">
+                                Sign Up <i data-lucide="user-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+
+
+
+                    <div class="demo-info">
+                        <strong>Demo Accounts (all pwd: pass123)</strong><br>
+                        class_staff &bull; advisor &bull; hod_cs &bull; hod_ee &bull; hod_me &bull; hod_ec &bull;
+                        principal &bull; technician &bull; manager
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen layout-app">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="box" class="logo-icon"></i>
+                <h2>MaintainX</h2>
+            </div>
+
+            <div class="user-profile-mini">
+                <div class="avatar" id="user-avatar">U</div>
+                <div class="user-details">
+                    <span id="user-name">Loading...</span>
+                    <span id="user-role" class="badge-role">Staff</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <div class="nav-section-title">MAIN MENU</div>
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i> Overview
+                </a>
+                <a href="#" class="nav-item" id="nav-new-request" style="display: none;">
+                    <i data-lucide="plus-circle"></i> Submit Report
+                </a>
+                <a href="#" class="nav-item" id="nav-history">
+                    <i data-lucide="archive"></i> Resolved Tasks
+                </a>
+                <a href="#" class="nav-item" id="nav-users" style="display: none;">
+                    <i data-lucide="users"></i> User Approvals
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-ghost">
+                    <i data-lucide="log-out"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="breadcrumbs">
+                    <span>Portal</span> <i data-lucide="chevron-right"></i> <strong id="page-title">Overview</strong>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" title="Notifications"><i data-lucide="bell"></i></button>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+
+                <!-- New Request Form Section -->
+                <div id="new-request-section" class="content-section" style="display: none;">
+                    <div class="card form-hero">
+                        <div class="card-header">
+                            <div>
+                                <h3>File a Maintenance Report</h3>
+                                <p>Provide specific details to help our technicians resolve the issue faster.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <form id="request-form" class="complex-form">
+                                <div class="form-grid-2">
+                                    <div class="input-group">
+                                        <label>Issue Category</label>
+                                        <select id="issue-type" required>
+                                            <option value="technical" selected>Technical / Maintenance Repair</option>
+                                            <option value="replacement">Infrastructure Replacement Request</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Block</label>
+                                        <select id="issue-block" required>
+                                            <option value="" disabled selected>Select Block...</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Specific Room</label>
+                                        <select id="issue-location" required disabled>
+                                            <option value="" disabled selected>First select a block...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-group full-width">
+                                    <label>Detailed Description</label>
+                                    <textarea id="issue-desc" rows="5"
+                                        placeholder="Include asset IDs if applicable, exact nature of the problem, and urgency..."
+                                        required></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary" id="submit-request-btn">
+                                        <i data-lucide="send"></i> Submit Report
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requests Data Table Section -->
+                <div id="requests-list-section" class="content-section">
+
+                    <!-- Stats / KPI row -->
+                    <div class="kpi-row" id="kpi-row" style="display: none;">
+                        <div class="kpi-card">
+                            <div class="kpi-icon pending"><i data-lucide="clock"></i></div>
+                            <div class="kpi-data">
+                                <h4>Pending</h4>
+                                <h2 id="kpi-pending">0</h2>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon active"><i data-lucide="activity"></i></div>
+                            <div class="kpi-data">
+                                <h4>In Progress</h4>
+                                <h2 id="kpi-active">0</h2>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon resolved"><i data-lucide="check-circle"></i></div>
+                            <div class="kpi-data">
+                                <h4>Resolved</h4>
+                                <h2 id="kpi-resolved">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <div class="table-header">
+                            <h3>Active Infrastructure Tickets</h3>
+                            <div class="table-actions">
+                                <button class="btn-secondary btn-sm" id="refresh-btn">
+                                    <i data-lucide="refresh-cw"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Type</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Submitted</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requests-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resolved / History Data Table Section -->
+                <div id="history-list-section" class="content-section" style="display: none;">
+                    <div class="card table-card">
+                        <div class="table-header">
+                            <h3>Archived / Resolved Tickets</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Type</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Submitted</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Management Data Table Section -->
+                <div id="users-list-section" class="content-section" style="display: none;">
+                    <div class="card table-card">
+                        <div class="table-header">
+                            <h3>Pending User Approvals</h3>
+                            <div class="table-actions">
+                                <button class="btn-secondary btn-sm" id="refresh-users-btn">
+                                    <i data-lucide="refresh-cw"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Department</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Note: Password Reset Modals were removed in favor of inline auth forms -->
+
+    <!-- Ticket Detail & Financial Workflow Modal -->
+    <div id="modal-ticket-detail" class="modal-backdrop">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Ticket Details <span id="detail-ticket-id" class="text-muted ml-2"></span></h3>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Meta Grid: Reporter, Location, Type, Status -->
+                <div class="ticket-meta-grid">
+                    <div class="meta-item">
+                        <label>Reporter</label>
+                        <strong id="detail-reporter"></strong>
+                    </div>
+                    <div class="meta-item">
+                        <label>Location</label>
+                        <strong id="detail-location"></strong>
+                    </div>
+                    <div class="meta-item">
+                        <label>Type</label>
+                        <span id="detail-type" class="badge"></span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Current Status</label>
+                        <span id="detail-status" class="badge"></span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Issue Description -->
+                <div class="ticket-description">
+                    <label>Issue Description</label>
+                    <p id="detail-desc" class="desc-box"></p>
+                </div>
+
+                <!-- STAGE 1: Technician — Submit Estimate (visible when hod_approved & role=technician) -->
+                <div id="area-submit-estimate" class="tech-area mt-4" style="display:none;">
+                    <div class="divider"></div>
+                    <h4 class="mb-3"><i data-lucide="clipboard-list"></i> Inspection Report & Cost Estimate</h4>
+                    <p class="text-sm text-muted mb-4">HOD has approved this ticket. Inspect the issue, list required
+                        parts, and submit an estimated cost. This will be sent to the Principal for budget approval.</p>
+                    <div class="input-group">
+                        <label>Parts Required / Work Description</label>
+                        <textarea id="est-text" rows="3" class="full-width"
+                            placeholder="e.g. Faulty ceiling fan motor, requires 1x replacement motor (Model CFM-12), 2x capacitors..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Estimated Total Cost (₹)</label>
+                        <input type="number" id="est-cost" class="full-width" placeholder="e.g. 2500">
+                    </div>
+                </div>
+
+                <!-- STAGE 2: Read-only estimate (for HOD/Staff once tech submitted, WITHOUT cost) -->
+                <div id="area-view-estimate" class="tech-area read-only mt-4" style="display:none;">
+                    <div class="divider"></div>
+                    <h4 class="mb-3"><i data-lucide="clipboard-list"></i> Technician Estimate</h4>
+                    <p id="view-estimate-text" class="feedback-box"></p>
+                    <!-- Cost shown only to Principal via JS -->
+                    <div id="principal-estimate-cost" style="display:none;" class="mt-3">
+                        <label class="text-muted text-sm">Estimated Cost</label>
+                        <p class="text-pure" style="font-size:1.2rem; font-weight:600;">₹ <span
+                                id="view-estimate-cost-val"></span></p>
+                    </div>
+                </div>
+
+                <!-- STAGE 3: Technician — Submit Final Bill (visible when work_approved & role=technician) -->
+                <div id="area-submit-bill" class="tech-area mt-4" style="display:none;">
+                    <div class="divider"></div>
+                    <h4 class="mb-3"><i data-lucide="receipt"></i> Work Completion & Final Bill</h4>
+                    <p class="text-sm text-muted mb-4">Principal has approved the budget. Complete the work, then attach
+                        the final bill and completion notes below.</p>
+                    <div class="input-group">
+                        <label>Work Done / Items Purchased</label>
+                        <textarea id="bill-text" rows="3" class="full-width"
+                            placeholder="e.g. Replaced ceiling fan motor and capacitors. Tested and working."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Final Bill Amount (₹)</label>
+                        <input type="number" id="bill-cost" class="full-width" placeholder="Actual amount from receipt">
+                    </div>
+                </div>
+
+                <!-- STAGE 4: Read-only final bill (for HOD/Staff after bill submitted, WITHOUT cost) -->
+                <div id="area-view-bill" class="tech-area read-only mt-4" style="display:none;">
+                    <div class="divider"></div>
+                    <h4 class="mb-3"><i data-lucide="receipt"></i> Final Bill Summary</h4>
+                    <p id="view-bill-text" class="feedback-box"></p>
+                    <!-- Bill cost shown only to Principal via JS -->
+                    <div id="principal-bill-cost" style="display:none;" class="mt-3">
+                        <label class="text-muted text-sm">Final Bill Amount</label>
+                        <p class="text-pure" style="font-size:1.2rem; font-weight:600;">₹ <span
+                                id="view-bill-cost-val"></span></p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer justify-between">
+                <div>
+                    <span id="tech-viewed-indicator" class="text-sm text-gray" style="display:none;">
+                        <i data-lucide="eye" class="icon-sm"></i> Seen by Technician
+                    </span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn-ghost close-modal">Close</button>
+                    <span id="detail-action-container"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        // Init Lucide Icons instantly
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

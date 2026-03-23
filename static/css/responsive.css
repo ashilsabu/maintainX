@@ -1,0 +1,94 @@
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .login-visual {
+        display: none;
+    }
+
+    .mobile-logo {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .layout-app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-shrink: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-header {
+        padding: 1rem;
+    }
+
+    .main-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.5rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .nav-item {
+        white-space: nowrap;
+        padding: 0.5rem 1rem;
+        margin-bottom: 0px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* Move logic to profile click on mobile if needed */
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Make tables responsive */
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .data-table th,
+    .data-table td {
+        white-space: nowrap;
+        padding: 10px;
+    }
+
+    /* Responsive modales */
+    .modal {
+        width: 95%;
+        margin: 1rem;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .ticket-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Adjust button grouping */
+    #detail-action-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #detail-action-container button {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
